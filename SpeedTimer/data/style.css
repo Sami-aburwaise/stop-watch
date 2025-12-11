@@ -1,0 +1,219 @@
+/* style.css */
+
+:root {
+  --body-bg: #000;
+  --text-color: #fff;
+  --card-bg: #222;
+  --card-border: #444;
+  --table-bg: #222;
+  --table-border: #444;
+  --modal-content-bg: #222;
+  --modal-content-color: #fff;
+  --modal-border: #444;
+  --input-bg: #333;
+  --input-border: #555;
+  --choices-bg: #2a2a2a;
+  --choices-border: #444;
+  --choices-item-highlight: #444;
+}
+
+[data-bs-theme="light"] {
+  --body-bg: #fff;
+  --text-color: #000;
+  --card-bg: #f8f9fa;
+  --card-border: #dee2e6;
+  --table-bg: #f8f9fa;
+  --table-border: #dee2e6;
+  --modal-content-bg: #fff;
+  --modal-content-color: #000;
+  --modal-border: #dee2e6;
+  --input-bg: #fff;
+  --input-border: #ced4da;
+  --choices-bg: #fff;
+  --choices-border: #ced4da;
+  --choices-item-highlight: #e9ecef;
+}
+
+/* Add a black background to the body */
+body {
+  background-color: var(--body-bg);
+  color: var(--text-color);
+}
+
+/* Center the main container and add some padding */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Style the header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  font-size: 24px;
+  color: var(--text-color);
+}
+
+/* Style the cards */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* Style the buttons */
+.btn {
+  border-radius: 5px;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.btn-primary:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+/* Style the table */
+.table {
+  background-color: var(--table-bg);
+  color: var(--text-color);
+}
+
+.table th,
+.table td {
+  border-color: var(--table-border);
+}
+
+.table thead th {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border-bottom: 2px solid var(--table-border);
+}
+
+/* Responsive table for mobile */
+@media (max-width: 768px) {
+  .table th,
+  .table td {
+    padding: 0.5rem 0.25rem;
+    font-size: 0.875rem;
+  }
+  
+  .table th:first-child,
+  .table td:first-child {
+    padding-left: 0.5rem;
+  }
+  
+  .table th:last-child,
+  .table td:last-child {
+    padding-right: 0.5rem;
+  }
+}
+
+/* Style the modals */
+.modal-content {
+  background-color: var(--modal-content-bg);
+  color: var(--modal-content-color);
+}
+
+.modal-header {
+  border-bottom-color: var(--modal-border);
+}
+
+.modal-footer {
+  border-top-color: var(--modal-border);
+}
+
+.tab-pane-content {
+  padding-top: 20px;
+}
+
+.choices[data-type*='select-one'] .choices__inner,
+.choices[data-type*='select-one'] .choices__list--dropdown,
+.choices[data-type*='select-one'] .choices__list[aria-expanded] {
+    background-color: var(--choices-bg) !important;
+    border-color: var(--choices-border) !important;
+    color: var(--text-color) !important;
+    z-index: 1000;
+
+    border-width: 2px !important;
+    border-radius: var(--bs-border-radius-lg);
+}
+
+.choices[data-type*='select-one'] .choices__item--selectable {
+    color: var(--text-color) !important;
+    background-color: var(--choices-bg) !important;
+}
+
+.choices[data-type*='select-one'] .choices__item--selectable.is-highlighted {
+    background-color: var(--choices-item-highlight) !important;
+}
+
+.choices[data-type*='select-one'] .choices__input {
+    background-color: var(--input-bg) !important;
+    color: var(--text-color) !important;
+    border: 0 !important;
+}
+
+
+.nav-tabs {
+  border-bottom: none; /* Remove default tab border */
+}
+
+.nav-tabs .nav-link {
+  border: none;
+  border-radius: 0;
+  color: var(--text-color);
+  padding: 10px 15px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-tabs .nav-link.active {
+  color: #007bff;
+}
+
+.nav-tabs .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background-color: #007bff;
+  border-radius: 2px;
+}
+
+/* Hover effect */
+.nav-tabs .nav-link:hover {
+  color: #007bff;
+}
+
+/* Remove focus/active outline */
+.nav-tabs .nav-link:focus,
+.nav-tabs .nav-link:active,
+.nav-tabs .nav-link.active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove all active/focus border for nav-tabs */
+.nav-tabs .nav-link,
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-link:focus,
+.nav-tabs .nav-link:active {
+    border: none !important;         /* Remove all borders */
+    border-bottom: none !important;  /* Ensure underline style works */
+    outline: none !important;        /* Remove focus outline */
+    box-shadow: none !important;     /* Remove focus shadow */
+}
